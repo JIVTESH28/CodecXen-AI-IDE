@@ -1,0 +1,60 @@
+[package]
+name = "claude-llm-sdk"
+version = "0.2.0"
+edition = "2021"
+authors = ["JIVTESH <jivtesh28@gmail.com>"]
+description = "A comprehensive LLM SDK for Claude API with real-time streaming, cancellation support, and advanced conversation management"
+license = "MIT"
+repository = "https://github.com/jivtesh/claude-llm-sdk"
+homepage = "https://github.com/jivtesh/claude-llm-sdk"
+keywords = ["llm", "claude", "anthropic", "ai", "streaming", "chatbot"]
+categories = ["api-bindings", "web-programming::http-client"]
+
+[lib]
+name = "claude_llm_sdk"
+crate-type = ["cdylib"]
+
+[dependencies]
+# PyO3 for Python bindings
+pyo3 = { version = "0.20", features = ["extension-module"] }
+pyo3-asyncio = { version = "0.20", features = ["tokio-runtime"] }
+
+# HTTP client and async runtime
+reqwest = { version = "0.11", features = ["json", "stream"] }
+tokio = { version = "1.35", features = ["full"] }
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Streaming utilities
+futures-util = "0.3"
+
+[build-dependencies]
+pyo3-build-config = "0.20"
+
+[features]
+default = []
+# Add extension-module feature for Python extension
+extension-module = ["pyo3/extension-module"]
+
+[profile.release]
+# Optimize for size and speed
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+# Faster compile times for development
+opt-level = 0
+debug = true
+
+# Workspace configuration (if needed)
+[workspace]
+members = ["."]
+
+# Metadata for Python packaging
+[tool.maturin]
+python-source = "python"
+module-name = "claude_llm_sdk"
